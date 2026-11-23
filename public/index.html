@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f5f4a">
+  <title>Notre famille</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete" hidden>
+    <a class="marque" href="#/"><img src="icone.svg" alt=""> Notre famille</a>
+    <nav class="onglets">
+      <a href="#/" data-onglet="accueil"><span aria-hidden="true">🏠</span> Accueil</a>
+      <a href="#/famille" data-onglet="famille"><span aria-hidden="true">👪</span> Famille</a>
+    </nav>
+    <button class="profil" type="button" title="Changer de profil"></button>
+  </header>
+  <main id="page"></main>
+  <dialog id="fenetre"></dialog>
+  <div id="message" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

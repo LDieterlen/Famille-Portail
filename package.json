@@ -1,0 +1,22 @@
+{
+  "name": "notre-famille",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portail de la famille : regroupe les sites de la maison (cadeaux…) sous une même adresse, avec une seule famille et un seul choix de profil.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "exe": "node scripts/construire-exe.mjs"
+  },
+  "dependencies": {
+    "nos-cadeaux": "git+https://github.com/LDieterlen/Famille-ListeDeNoel.git#a3da295ff83c15f10eb25fc44a5599a0be0828a9"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "postject": "1.0.0-alpha.6"
+  }
+}
