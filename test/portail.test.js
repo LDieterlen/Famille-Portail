@@ -134,6 +134,8 @@ test('a change of the family in the portal reaches every site', async () => {
   assert.equal((await appel('GET', `cadeaux/api/personnes/${ids.lea}/cadeaux`, { profil: ids.alice })).statut, 404);
   const dansTaches = (await appel('GET', 'taches/api/personnes', { profil: ids.alice })).corps;
   assert.deepEqual(dansTaches.map(p => [p.id, p.nom]), [[ids.alice, 'Alice'], [ids.bob, 'Robert'], [tom.id, 'Tom']]);
+  const dansRepas = (await appel('GET', 'repas/api/personnes', { profil: ids.alice })).corps;
+  assert.deepEqual(dansRepas.map(p => [p.id, p.nom]), [[ids.alice, 'Alice'], [ids.bob, 'Robert'], [tom.id, 'Tom']]);
 });
 
 test('the tasks site is mounted under /taches/, with the family of the portal', async () => {
@@ -153,6 +155,19 @@ test('the tasks site is mounted under /taches/, with the family of the portal', 
   assert.equal((await appel('GET', 'taches/api/accueil', { profil: ids.alice })).statut, 200);
 });
 
+test('the meals site is mounted under /repas/, with the family of the portal', async () => {
+  const page = await appel('GET', 'repas/');
+  assert.equal(page.statut, 200);
+  assert.match(page.texte, /<title>Nos repas<\/title>/);
+  assert.equal((await appel('GET', 'repas')).statut, 301);
+  const session = (await appel('GET', 'repas/api/session', { profil: ids.alice })).corps;
+  assert.equal(session.moi.nom, 'Alice');
+  assert.deepEqual(session.portail, { accueil: '../', famille: '../#/famille' });
+  assert.equal((await appel('POST', 'repas/api/personnes', { profil: ids.alice, corps: { nom: 'Intrus' } })).statut, 403);
+  assert.equal((await appel('GET', 'repas/api/recettes')).statut, 401);
+  assert.equal((await appel('GET', 'repas/api/recettes', { profil: ids.alice })).statut, 200);
+});
+
 test('a body that is not a JSON object, or not sent as JSON, is refused', async () => {
   const url = `http://127.0.0.1:${serveur.address().port}/api/personnes`;
   for (const [type, corps] of [['application/json', 'null'], ['application/json', '[1]'], ['text/plain', '{"nom":"Intrus"}']]) {
@@ -166,7 +181,7 @@ test('the portal serves its home page and its sites, nothing outside public/', a
   const accueil = await appel('GET', '');
   assert.equal(accueil.statut, 200);
   assert.match(accueil.texte, /<title>Notre famille<\/title>/);
-  assert.deepEqual((await appel('GET', 'api/sites')).corps.map(s => s.chemin), ['cadeaux', 'taches']);
+  assert.deepEqual((await appel('GET', 'api/sites')).corps.map(s => s.chemin), ['cadeaux', 'taches', 'repas']);
   assert.equal((await appel('GET', 'api/inconnue')).statut, 404);
   for (const evasion of ['..%2Fportail.js', 'a%5C..%5C..%5Cportail.js', 'C:%5Cportail.js', '%E0%A4%A']) {
     assert.ok([400, 404].includes((await appel('GET', evasion)).statut), evasion);

@@ -4,7 +4,7 @@ Le portail de la famille : une seule adresse pour tous les sites de la maison (c
 
 - **Accueil** : une tuile par site. On choisit son profil une fois, sans mot de passe ; il vaut pour tous les sites et reste mémorisé un an sur l'appareil.
 - **La famille** (onglet Famille) : les membres, leur couleur, leur date de naissance et s'ils peuvent se connecter. C'est la même famille dans tous les sites : un changement ici arrive aussitôt dans chacun.
-- **Les sites** : chacun est servi sous son propre chemin. Aujourd'hui : [Nos cadeaux](https://github.com/LDieterlen/Famille-ListeDeNoel) (`/cadeaux/`) et [Nos tâches](https://github.com/LDieterlen/Famille-Todo) (`/taches/`).
+- **Les sites** : chacun est servi sous son propre chemin. Aujourd'hui : [Nos cadeaux](https://github.com/LDieterlen/Famille-ListeDeNoel) (`/cadeaux/`), [Nos tâches](https://github.com/LDieterlen/Famille-Todo) (`/taches/`) et [Nos repas](https://github.com/LDieterlen/Famille-Recettes) (`/repas/`).
 
 ## Lancer le portail
 
@@ -25,11 +25,12 @@ donnees/
   portail/    la famille (portail.db) et ses sauvegardes
   cadeaux/    la base du site Nos cadeaux et ses sauvegardes
   taches/     la base du site Nos tâches et ses sauvegardes
+  repas/      la base du site Nos repas et ses sauvegardes
 ```
 
 - **Sauvegarde automatique** : à chaque lancement, le portail et chaque site copient leur base dans leur dossier `sauvegardes/` (une par jour, les 14 dernières sont gardées), et encore avant de retirer un membre de la famille.
 - **Sauvegarde à la main** : fermer d'abord le portail, puis copier **tout** le dossier `donnees`. Pendant qu'il tourne, les derniers changements sont encore dans les fichiers `-wal` : copier les `.db` seuls peut les perdre.
-- **Restaurer** : fermer le portail, puis dans le dossier concerné (`portail`, `cadeaux` ou `taches`), supprimer la base et ses fichiers `-wal` et `-shm`, et copier la sauvegarde voulue à sa place sous le nom de la base (`portail.db`, `cadeaux.db`, `taches.db`). Au lancement suivant, chaque site reçoit la famille du portail : un membre absent de la famille restaurée est retiré de Nos cadeaux, après une copie ; Nos tâches le masque seulement et le retrouve s'il revient.
+- **Restaurer** : fermer le portail, puis dans le dossier concerné (`portail`, `cadeaux`, `taches` ou `repas`), supprimer la base et ses fichiers `-wal` et `-shm`, et copier la sauvegarde voulue à sa place sous le nom de la base (`portail.db`, `cadeaux.db`, `taches.db`, `repas.db`). Au lancement suivant, chaque site reçoit la famille du portail : un membre absent de la famille restaurée est retiré de Nos cadeaux, après une copie ; Nos tâches et Nos repas le masquent seulement et le retrouvent s'il revient.
 
 ### Premier lancement : reprise de Nos cadeaux
 

@@ -4,6 +4,7 @@
 // to the portal on its first start.
 import { creerSite as creerCadeaux, PUBLIC as PUBLIC_CADEAUX } from 'nos-cadeaux';
 import { creerSite as creerTaches, PUBLIC as PUBLIC_TACHES } from 'nos-taches';
+import { creerSite as creerRepas, PUBLIC as PUBLIC_REPAS } from 'nos-repas';
 
 export const SITES = [
   {
@@ -21,5 +22,12 @@ export const SITES = [
     description: 'Les tâches de la maison : ce qui presse, ce qui peut attendre et qui s’en occupe.',
     creer: creerTaches,
     public: PUBLIC_TACHES,
+  },
+  {
+    chemin: 'repas',
+    nom: 'Nos repas',
+    description: 'Les recettes, le panier de deux semaines et la liste de courses.',
+    creer: creerRepas,
+    public: PUBLIC_REPAS,
   },
 ];
