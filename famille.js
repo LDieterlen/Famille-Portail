@@ -116,8 +116,9 @@ export function ouvrirFamille(dossier, sites) {
 
   // A change is kept only once every site has taken the new family. If one of them fails
   // (each applies it all or nothing), the change is undone here and the sites already done get
-  // the previous family back (a member removed in the meantime comes back without their data:
-  // the site made a copy before removing it).
+  // the previous family back (a member removed in the meantime comes back without their data in
+  // the gifts site, which made a copy before removing it; the tasks site only hid them, but
+  // their pending tasks stay with everyone).
   function changer(faire) {
     db.exec('BEGIN');
     let resultat;

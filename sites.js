@@ -3,6 +3,7 @@
 // PUBLIC, the folder of its pages (embedded in the exe). The first one with a family gives it
 // to the portal on its first start.
 import { creerSite as creerCadeaux, PUBLIC as PUBLIC_CADEAUX } from 'nos-cadeaux';
+import { creerSite as creerTaches, PUBLIC as PUBLIC_TACHES } from 'nos-taches';
 
 export const SITES = [
   {
@@ -13,5 +14,12 @@ export const SITES = [
     public: PUBLIC_CADEAUX,
     // Data of NosCadeaux.exe, which kept its base right in donnees/ (see reprise.js).
     anciensFichiers: ['cadeaux.db', 'cadeaux.db-wal', 'cadeaux.db-shm', 'sauvegardes'],
+  },
+  {
+    chemin: 'taches',
+    nom: 'Nos tâches',
+    description: 'Les tâches de la maison : ce qui presse, ce qui peut attendre et qui s’en occupe.',
+    creer: creerTaches,
+    public: PUBLIC_TACHES,
   },
 ];

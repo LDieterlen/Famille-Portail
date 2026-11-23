@@ -13,7 +13,8 @@
     "exe": "node scripts/construire-exe.mjs"
   },
   "dependencies": {
-    "nos-cadeaux": "git+https://github.com/LDieterlen/Famille-ListeDeNoel.git#39cd2839ce249b32806fd4fe39a827da021121ae"
+    "nos-cadeaux": "git+https://github.com/LDieterlen/Famille-ListeDeNoel.git#39cd2839ce249b32806fd4fe39a827da021121ae",
+    "nos-taches": "git+https://github.com/LDieterlen/Famille-Todo.git#d04f89f9100ad76ca9e6c878228423359971d9fd"
   },
   "devDependencies": {
     "esbuild": "0.25.10",
