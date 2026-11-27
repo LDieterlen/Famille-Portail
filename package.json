@@ -15,7 +15,7 @@
   "dependencies": {
     "nos-cadeaux": "git+https://github.com/LDieterlen/Famille-ListeDeNoel.git#39cd2839ce249b32806fd4fe39a827da021121ae",
     "nos-repas": "git+https://github.com/LDieterlen/Famille-Recettes.git#e4d5dd1b097706076904b1a9e8f254d592823640",
-    "nos-taches": "git+https://github.com/LDieterlen/Famille-Todo.git#93b4baa7adee52f92cce2fb9ecbf907e616ff31f"
+    "nos-taches": "git+https://github.com/LDieterlen/Famille-Todo.git#04545b6e69ea187ce4c94df94f2620cf35b1c046"
   },
   "devDependencies": {
     "esbuild": "0.25.10",
