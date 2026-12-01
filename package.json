@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "nos-cadeaux": "git+https://github.com/LDieterlen/Famille-ListeDeNoel.git#39cd2839ce249b32806fd4fe39a827da021121ae",
-    "nos-repas": "git+https://github.com/LDieterlen/Famille-Recettes.git#9a0841decf2e70a2ff69b6cc9bd30ffead68758d",
+    "nos-repas": "git+https://github.com/LDieterlen/Famille-Recettes.git#3551bf9fb13dd74a47d056feeb3e4dd058cd429f",
     "nos-taches": "git+https://github.com/LDieterlen/Famille-Todo.git#04545b6e69ea187ce4c94df94f2620cf35b1c046"
   },
   "devDependencies": {
